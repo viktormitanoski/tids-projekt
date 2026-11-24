@@ -1,0 +1,194 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  background: #f5f7f6;
+  color: #1f2a26;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0 0 4px;
+}
+
+h2 {
+  margin: 24px 0 12px;
+  font-size: 20px;
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.podnaslov,
+.opomba {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #5b6b65;
+}
+
+.stanje {
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.stanje.povezan {
+  color: #085041;
+  background: #e1f5ee;
+}
+
+.stanje.povezujem {
+  color: #633806;
+  background: #faeeda;
+}
+
+.opozorilo {
+  padding: 12px;
+  color: #633806;
+  background: #faeeda;
+  border-radius: 8px;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 14px;
+  background: #fff;
+  border: 0;
+  border-radius: 10px;
+}
+
+legend {
+  float: left;
+  grid-column: 1 / -1;
+  padding: 0;
+  font-weight: 600;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.sirok {
+  grid-column: 1 / -1;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input:not([type="range"]),
+select {
+  padding: 8px;
+  border: 1px solid #c8d3cf;
+  border-radius: 6px;
+}
+
+button {
+  padding: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: #0f6e56;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #8aa89e;
+  cursor: wait;
+}
+
+.napaka {
+  margin: 0;
+  color: #a32d2d;
+}
+
+.kartice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.kartice div {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.kartice span {
+  font-size: 26px;
+  font-weight: 600;
+  color: #0f6e56;
+}
+
+.kartice small {
+  color: #5b6b65;
+}
+
+.dva-stolpca {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.plosca {
+  padding: 14px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+td {
+  padding: 6px 0;
+  border-bottom: 1px solid #e1e8e5;
+}
+
+td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+#polnilnice {
+  margin: 0;
+  padding-left: 20px;
+}
+
+#polnilnice li {
+  margin-bottom: 6px;
+}

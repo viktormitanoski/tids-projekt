@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stroški polnjenja</title>
+  <link rel="stylesheet" href="slog.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Analiza stroškov polnjenja</h1>
+      <p class="podnaslov">Izračun opravi ločen strežniški proces, s katerim aplikacija komunicira prek poimenovane cevi.</p>
+    </div>
+    <div id="stanje" class="stanje povezujem">Povezujem ...</div>
+  </header>
+
+  <p id="opozoriloStreznik" class="opozorilo" hidden>
+    Strežniški proces trenutno ni na voljo. Aplikacija se bo povezala samodejno, ko bo zagnan
+    (<code>node src/strezniskiProces.js</code>). Obrazec lahko medtem izpolniš.
+  </p>
+
+  <form id="obrazec">
+    <fieldset>
+      <legend>Vozilo in vožnja</legend>
+      <label class="sirok">Vozilo
+        <input id="iskanjeVozila" type="search" placeholder="Išči vozilo, npr. Tesla">
+        <select id="vozilo" size="4" required></select>
+      </label>
+      <label>Mesečni kilometri <input id="mesecniKm" type="number" min="1" max="20000" value="1500" required></label>
+      <label>Mesto (za priporočene polnilnice) <input id="mesto" placeholder="npr. Maribor"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Navade polnjenja</legend>
+      <label>Polnjenje doma: <strong id="delezDomaIzpis">70 %</strong>
+        <input id="delezDoma" type="range" min="0" max="100" step="5" value="70">
+      </label>
+      <label>Hitro (DC) pri javnem polnjenju: <strong id="delezHitroIzpis">50 %</strong>
+        <input id="delezHitro" type="range" min="0" max="100" step="5" value="50">
+      </label>
+      <label>Doma v nižji tarifi: <strong id="delezNizjeTarifeIzpis">60 %</strong>
+        <input id="delezNizjeTarife" type="range" min="0" max="100" step="5" value="60">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Cene</legend>
+      <label>Višja tarifa (€/kWh) <input id="tarifaVisja" type="number" step="0.01" min="0.01" value="0.13" required></label>
+      <label>Nižja tarifa (€/kWh) <input id="tarifaNizja" type="number" step="0.01" min="0.01" value="0.09" required></label>
+      <label>Bencinsko vozilo: poraba (l/100 km) <input id="bencinPoraba" type="number" step="0.1" min="0.1" value="6.5" required></label>
+      <label>Cena bencina (€/l) <input id="bencinCena" type="number" step="0.01" min="0.01" value="1.45" required></label>
+    </fieldset>
+
+    <button id="gumb" type="submit">Izračunaj</button>
+    <p id="napaka" class="napaka"></p>
+  </form>
+
+  <section id="rezultat" hidden>
+    <h2 id="naslovRezultata"></h2>
+    <div class="kartice">
+      <div><span id="skupaj"></span><small>mesečni strošek</small></div>
+      <div><span id="na100km"></span><small>na 100 km</small></div>
+      <div><span id="prihranek"></span><small>letni prihranek proti bencinu</small></div>
+      <div><span id="co2"></span><small>manj CO₂ na mesec</small></div>
+    </div>
+
+    <div class="dva-stolpca">
+      <div class="plosca">
+        <h3>Razčlenitev</h3>
+        <table id="razclenitev"></table>
+      </div>
+      <div class="plosca">
+        <h3>Mesečni strošek glede na delež polnjenja doma</h3>
+        <canvas id="graf" height="200"></canvas>
+      </div>
+    </div>
+
+    <div class="plosca">
+      <h3 id="naslovPolnilnic">Najugodnejše polnilnice</h3>
+      <ul id="polnilnice"></ul>
+    </div>
+
+    <p class="opomba" id="opomba"></p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
