@@ -1,0 +1,214 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  background: #f5f7f6;
+  color: #1f2a26;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0 0 4px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.podnaslov {
+  margin: 0;
+  font-size: 14px;
+  color: #5b6b65;
+}
+
+.uporabnik {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+input {
+  padding: 8px;
+  font: inherit;
+  border: 1px solid #c8d3cf;
+  border-radius: 6px;
+}
+
+.povezava {
+  margin: 12px 0;
+  font-size: 13px;
+  color: #5b6b65;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+main section {
+  padding: 16px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#polnilnice li {
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1px solid #e1e8e5;
+  border-radius: 8px;
+  transition: background 0.4s;
+}
+
+#polnilnice li.ne-deluje {
+  background: #f6f6f4;
+}
+
+#polnilnice li.spremenjena {
+  background: #e1f5ee;
+}
+
+.vrh {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vrh small {
+  display: block;
+  color: #5b6b65;
+}
+
+.oznaka {
+  align-self: flex-start;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.oznaka.deluje {
+  color: #085041;
+  background: #e1f5ee;
+}
+
+.oznaka.ne-deluje {
+  color: #791f1f;
+  background: #fcebeb;
+}
+
+.oznaka.rezervirana {
+  color: #633806;
+  background: #faeeda;
+}
+
+.gumbi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.gumbi button {
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: #fff;
+  background: #0f6e56;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.gumbi button[data-tip="OKVARA"] {
+  background: #a32d2d;
+}
+
+.gumbi button[data-tip="POPRAVILO"] {
+  background: #5f5e5a;
+}
+
+.gumbi button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.cakanje {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #633806;
+}
+
+#obvestila li {
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-left: 4px solid #888780;
+  border-radius: 0;
+  background: #f6f6f4;
+  animation: prihod 0.4s;
+}
+
+#obvestila li.uspeh {
+  border-color: #1d9e75;
+}
+
+#obvestila li.opozorilo {
+  border-color: #ef9f27;
+}
+
+#obvestila li.napaka {
+  border-color: #e24b4a;
+}
+
+#obvestila li small {
+  display: block;
+  margin-top: 4px;
+  color: #5b6b65;
+}
+
+#obvestila li.prazno {
+  border: 0;
+  color: #5b6b65;
+  animation: none;
+}
+
+@keyframes prihod {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  max-width: 360px;
+  padding: 12px 16px;
+  color: #fff;
+  background: #1f2a26;
+  border-radius: 8px;
+}
