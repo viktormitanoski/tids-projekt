@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pametni pomočnik za polnjenje</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="slog.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Pametni pomočnik za polnjenje</h1>
+    <nav>
+      <button class="zavihek aktiven" data-zavihek="polnilnice">Polnilnice</button>
+      <button class="zavihek" data-zavihek="vozila">Vozila</button>
+      <button class="zavihek" data-zavihek="nacrt">Načrt poti</button>
+      <button class="zavihek" data-zavihek="statistika">Statistika</button>
+      <button class="zavihek" data-zavihek="viri">Viri podatkov</button>
+    </nav>
+  </header>
+
+  <!-- ===== Polnilnice ===== -->
+  <section id="polnilnice" class="stran aktivna">
+    <div class="filtri">
+      <input id="isciPolnilnico" type="search" placeholder="Išči po imenu, upravljavcu ali naslovu">
+      <select id="kraj"><option value="">Vsi kraji</option></select>
+      <select id="prikljucek">
+        <option value="">Vsi priključki</option>
+        <option value="ccs">CCS</option>
+        <option value="type2">Type 2</option>
+        <option value="chademo">CHAdeMO</option>
+      </select>
+      <select id="minMoc">
+        <option value="0">Vsaka moč</option>
+        <option value="22">vsaj 22 kW</option>
+        <option value="50">vsaj 50 kW</option>
+        <option value="150">vsaj 150 kW</option>
+      </select>
+      <label class="kljukica"><input type="checkbox" id="samoPriljubljene"> samo priljubljene</label>
+      <span id="steviloPolnilnic" class="opomba"></span>
+    </div>
+
+    <div class="dva">
+      <div id="zemljevid"></div>
+      <div class="plosca" id="podrobnosti"><p class="opomba">Izberi polnilnico na zemljevidu ali seznamu.</p></div>
+    </div>
+
+    <div class="plosca">
+      <h2>Seznam</h2>
+      <div class="tabela-ovoj"><table id="tabelaPolnilnic"></table></div>
+    </div>
+  </section>
+
+  <!-- ===== Vozila ===== -->
+  <section id="vozila" class="stran">
+    <div class="plosca">
+      <h2>Moja vozila</h2>
+      <ul id="mojaVozila" class="seznam"></ul>
+    </div>
+
+    <div class="plosca">
+      <h2>Katalog vozil</h2>
+      <div class="filtri">
+        <input id="isciVozilo" type="search" placeholder="Išči vozilo, npr. Tesla">
+        <select id="prikljucekVozila">
+          <option value="">Vsi priključki</option>
+          <option value="CCS">CCS</option>
+          <option value="CHAdeMO">CHAdeMO</option>
+        </select>
+        <select id="minDoseg">
+          <option value="0">Vsak doseg</option>
+          <option value="300">vsaj 300 km</option>
+          <option value="400">vsaj 400 km</option>
+          <option value="500">vsaj 500 km</option>
+        </select>
+        <select id="razvrsti">
+          <option value="ime">po imenu</option>
+          <option value="doseg">po dosegu</option>
+          <option value="baterija">po bateriji</option>
+          <option value="poraba">po porabi</option>
+          <option value="cena">po ceni</option>
+        </select>
+      </div>
+      <div class="tabela-ovoj"><table id="tabelaVozil"></table></div>
+    </div>
+  </section>
+
+  <!-- ===== Načrt poti ===== -->
+  <section id="nacrt" class="stran">
+    <form id="obrazecNacrta" class="plosca mreza">
+      <label>Vozilo <select id="nacrtVozilo" required></select></label>
+      <label>Začetek <input id="nacrtZacetek" required maxlength="80" placeholder="npr. Maribor"></label>
+      <label>Cilj <input id="nacrtCilj" required maxlength="80" placeholder="npr. Koper"></label>
+      <label>Napolnjenost ob odhodu: <strong id="nacrtNapolnjenostIzpis">80 %</strong>
+        <input id="nacrtNapolnjenost" type="range" min="1" max="100" value="80"></label>
+      <label>Rezerva na cilju: <strong id="nacrtRezervaIzpis">20 %</strong>
+        <input id="nacrtRezerva" type="range" min="0" max="50" value="20"></label>
+      <label>Čas odhoda <input id="nacrtCas" type="datetime-local"></label>
+      <button type="submit" id="gumbNacrt">Pripravi načrt</button>
+      <p id="napakaNacrta" class="napaka"></p>
+    </form>
+
+    <div id="rezultatNacrta" hidden>
+      <div class="kartice" id="karticeNacrta"></div>
+      <p id="opozoriloNacrta" class="opozorilo" hidden></p>
+      <div class="dva">
+        <div id="zemljevidNacrta"></div>
+        <div class="plosca">
+          <h3>Postanki</h3>
+          <ol id="postanki"></ol>
+          <h3>Razlaga (Gemini)</h3>
+          <div id="razlaga"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="plosca">
+      <h2>Shranjeni načrti</h2>
+      <ul id="shranjeniNacrti" class="seznam"></ul>
+    </div>
+  </section>
+
+  <!-- ===== Statistika ===== -->
+  <section id="statistika" class="stran">
+    <div class="filtri">
+      <select id="statRegija"></select>
+      <select id="statMeritev"></select>
+    </div>
+    <div class="kartice" id="karticeStatistike"></div>
+    <div class="dva">
+      <div class="plosca"><h3>Električni in hibridni osebni avtomobili</h3><canvas id="grafLeta"></canvas></div>
+      <div class="plosca"><h3 id="naslovRegije">Delež električnih po regijah</h3><canvas id="grafRegije"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ===== Viri ===== -->
+  <section id="viri" class="stran">
+    <div class="plosca">
+      <h2>Zunanji viri podatkov</h2>
+      <p class="opomba">Viri se osvežujejo samodejno v podanih intervalih. Stran se osvežuje vsakih 5 sekund.</p>
+      <div class="tabela-ovoj"><table id="tabelaVirov"></table></div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

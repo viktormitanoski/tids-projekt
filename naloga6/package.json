@@ -1,0 +1,20 @@
+{
+  "name": "naloga6",
+  "version": "1.0.0",
+  "description": "Pametni pomočnik za polnjenje električnih vozil: integracija zunanjih virov",
+  "main": "src/streznik.js",
+  "scripts": {
+    "start": "node src/streznik.js",
+    "osvezi": "node src/osveziVse.js"
+  },
+  "dependencies": {
+    "@google/genai": "^2.32.0",
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "iconv-lite": "^0.7.3",
+    "puppeteer": "^25.16.0",
+    "px": "^0.1.2"
+  }
+}

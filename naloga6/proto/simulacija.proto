@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package simulacija;
+
+// Mikrostoritev za simulacijo polnjenja (iz naloge 5); spletni strežnik je njen odjemalec
+service SimulacijaPolnjenja {
+  // Kratka ocena polnjenja brez simulacije
+  rpc OceniPolnjenje (ZahtevaPolnjenja) returns (OcenaPolnjenja);
+
+  // Pretakanje s strežnika: stanje polnjenja vsake pol sekunde
+  rpc Spremljaj (ZahtevaPolnjenja) returns (stream StanjePolnjenja);
+}
+
+message ZahtevaPolnjenja {
+  double baterija_kwh = 1;
+  double moc_vozila_kw = 2;      // povprečna moč hitrega polnjenja vozila
+  double moc_polnilnice_kw = 3;
+  bool izmenicno = 4;            // AC (Type 2) ali DC
+  double cena_kwh = 5;
+  int32 zacetna_napolnjenost = 6;
+  int32 ciljna_napolnjenost = 7;
+}
+
+message OcenaPolnjenja {
+  int32 minute = 1;
+  double energija_kwh = 2;
+  double cena_eur = 3;
+}
+
+message StanjePolnjenja {
+  int32 minuta = 1;
+  double napolnjenost = 2;
+  double moc_kw = 3;
+  double energija_kwh = 4;
+  double cena_eur = 5;
+  int32 preostalo_min = 6;
+  bool koncano = 7;
+}
