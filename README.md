@@ -17,6 +17,7 @@ Sistem vozniku električnega vozila pripravi načrt polnjenja za izbrano pot. Po
 | [Naloga 5: gRPC](naloga5/) | polnilnice in simulacija polnjenja v realnem času prek gRPC s pretakanjem s strežnika |
 | [Naloga 6: Integracija podatkov na spletni strani](naloga6/) | spletna aplikacija s podatkovno bazo, ki združuje OpenStreetMap, SURS (PC-Axis), EV Database (strganje), Open-Meteo (REST) in Gemini (LLM) |
 | [Naloga 7: Poimenovane cevi](naloga7/) | analiza stroškov polnjenja v ločenem strežniškem procesu, komunikacija prek poimenovane cevi |
+| [Naloga 8: Dogodkovno vodilo](naloga8/) | prijave okvar, popravil in rezervacije polnilnic prek RabbitMQ, obvestila v živo v vseh odprtih brskalnikih |
 
 
 ## Tehnologije
@@ -30,3 +31,4 @@ Sistem vozniku električnega vozila pripravi načrt polnjenja za izbrano pot. Po
 - Leaflet
 - Express
 - Chart.js
+- RabbitMQ (amqplib, Docker)
